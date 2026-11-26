@@ -4,7 +4,7 @@ let
 
   # cat /etc/ssh/ssh_host_ed25519_key.pub
   cluster-0 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAl7A0q+qLbbQ8rdlX2XyHQ0xM9PqOa7i26HoMw8q9BS";
-  cluster-1 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOVQm73yhNJ4pwzkgmuQe9hFS5w/Fze1dvLXx2ujeoii root@cluster-1";
+  cluster-1 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIECc9zSsIhsx09cH1Hut1+CwKyS30mB1mJZvl18cEiHY root@cluster-1";
   systems = [cluster-0 cluster-1];
 in {
   "secrets/murmur.age".publicKeys = users ++ systems;

@@ -118,7 +118,7 @@ in {
         useDHCP = false;
         ipv4.addresses = [
           {
-            address = "89.124.88.77";
+            address = "193.33.194.142";
             prefixLength = 24;
           }
         ];
@@ -126,7 +126,7 @@ in {
     };
 
     # ip route | grep default
-    defaultGateway = "89.124.88.1";
+    defaultGateway = "193.33.194.1";
     nameservers = ["1.1.1.1" "8.8.8.8"];
   };
 

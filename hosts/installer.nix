@@ -68,7 +68,7 @@
         useDHCP = false;
         ipv4.addresses = [
           {
-            address = "89.124.88.77";
+            address = "193.33.194.142";
             prefixLength = 24;
           }
         ];
@@ -77,7 +77,7 @@
 
     nameservers = ["8.8.8.8" "8.8.4.4"];
     defaultGateway = {
-      address = "89.124.88.1";
+      address = "193.33.194.1";
       interface = "ens3";
     };
   };
