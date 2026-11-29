@@ -14,9 +14,13 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish.enable = true;
-    publish.workstation = true;
-    reflector = true;
+    settings = {
+      publish = {
+        "disable-publishing" = false;
+        "publish-workstation" = true;
+      };
+      reflector."enable-reflector" = true;
+    };
   };
 
   networking.wireguard.interfaces.skynet = {
