@@ -14,7 +14,7 @@
 
    `cat /etc/ssh/ssh_host_ed25519_key.pub`
 
-8. Replace the host public key in `secrets.nix`.
+8. Replace the host public key in `agenix-rules.nix`.
 9. Run `agenix --rekey`.
 10. Deploy the configuration with secrets:
 
