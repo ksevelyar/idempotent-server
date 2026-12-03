@@ -11,6 +11,7 @@ in {
   "secrets/db-habits.age".publicKeys = users ++ systems;
   "secrets/habits-axum.age".publicKeys = users ++ systems;
   "secrets/wg.age".publicKeys = users ++ systems;
+  "secrets/amneziawg/cluster-0.age".publicKeys = [ksevelyar cluster-0];
   "secrets/cluster-1-xray.age".publicKeys = users ++ systems;
   "secrets/duckdns.age".publicKeys = [ksevelyar cluster-1];
   "secrets/root-password.age".publicKeys = users ++ systems;
