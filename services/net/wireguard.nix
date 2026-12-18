@@ -56,6 +56,10 @@
         publicKey = "QJQU+b4Kj9CuM6u6Cw+wh4Smya5hyBuF46Sas57FJR8=";
         allowedIPs = ["10.10.10.3/32"];
       }
+      {
+        publicKey = "LJO3YRiajuDhx5r8rGAS92dgRLiffVKiKzXkHKghcF8=";
+        allowedIPs = ["10.10.10.4/32"];
+      }
     ];
   };
 }

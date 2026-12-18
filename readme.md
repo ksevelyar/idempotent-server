@@ -9,9 +9,10 @@ nixos-rebuild switch --flake .#cluster-0 --target-host root@cluster-0
 ```
 
 ## Secrets
-```
-cd secrets
-nix run github:ryantm/agenix -- -e habits-axum.age
+
+```sh
+nix develop
+agenix -e secrets/habits-axum.age
 ```
 
 ## Dump db
