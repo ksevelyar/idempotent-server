@@ -157,6 +157,13 @@
     '';
   };
 
+  services.nginx.virtualHosts."ksevelyar.dev" = {
+    forceSSL = true;
+    enableACME = true;
+
+    root = inputs.blog.packages.x86_64-linux.default;
+  };
+
   systemd.services.habits-axum = {
     wantedBy = ["multi-user.target"];
     after = ["network.target" "postgresql.service"];
