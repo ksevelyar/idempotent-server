@@ -37,6 +37,43 @@
     file = ../secrets/habits-axum.age;
   };
 
+  age.secrets.nix-bin.file = ../secrets/nix-bin.age;
+
+  services.nix-bin = {
+    enable = true;
+    listen = "127.0.0.1:4225";
+    environmentFile = config.age.secrets.nix-bin.path;
+  };
+
+  services.nginx.virtualHosts."cache.rusty-cluster.net" = {
+    onlySSL = true;
+    enableACME = true;
+    listen = [
+      {
+        addr = "0.0.0.0";
+        port = 443;
+        ssl = true;
+      }
+    ];
+    extraConfig = "client_max_body_size 0;";
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:4225";
+      extraConfig = "proxy_request_buffering off;";
+    };
+  };
+
+  services.nginx.virtualHosts.nix-bin-acme = {
+    serverName = "cache.rusty-cluster.net";
+    useACMEHost = "cache.rusty-cluster.net";
+    listen = [
+      {
+        addr = "0.0.0.0";
+        port = 80;
+      }
+    ];
+    locations."/".return = "404";
+  };
+
   boot.loader.grub = {
     # no need to set devices, disko will add all devices that have a EF02 partition to the list already
     # devices = [ ];

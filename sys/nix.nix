@@ -12,13 +12,6 @@
       connect-timeout = 15;
       stalled-download-timeout = 15;
       fallback = true;
-
-      extra-substituters = [
-        "https://idempotent-server.cachix.org"
-      ];
-      extra-trusted-public-keys = [
-        "idempotent-server.cachix.org-1:0QGOQVYN9UD8Oeb32IcipuxNuM7fIo/+aw/ZDOB5Tos="
-      ];
     };
   };
 }

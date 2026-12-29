@@ -15,6 +15,9 @@
     habits-axum.inputs.nixpkgs.follows = "nixpkgs";
     habits-vue.url = "github:ksevelyar/habits-vue";
     habits-vue.inputs.nixpkgs.follows = "nixpkgs";
+    nix-bin.url = "github:ksevelyar/nix-bin";
+    nix-bin.inputs.nixpkgs.follows = "nixpkgs";
+
     blog.url = "github:ksevelyar/blog";
     blog.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -37,6 +40,7 @@
       modules = [
         disko.nixosModules.disko
         agenix.nixosModules.default
+        inputs.nix-bin.nixosModules.default
         ./hosts/cluster-0.nix
       ];
       specialArgs.inputs = inputs;
